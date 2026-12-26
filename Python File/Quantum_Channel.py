@@ -1,0 +1,11 @@
+from oqubit import qubit,density_matrix,noise,quantum_channel
+q = qubit.plus()
+rho = density_matrix.from_qubit(q)
+print(rho.trace())
+print(rho.get(0, 0))
+noisy = noise.amplitude_damping(rho, 0.3)
+channel = quantum_channel.identity(2)
+result = channel.apply(noisy)
+print(result.trace())
+print(result.get(0, 0))
+print(result.get(1, 1))
